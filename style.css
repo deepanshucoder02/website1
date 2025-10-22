@@ -1,0 +1,236 @@
+/* General */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: #fdfcfb;
+  color: #333;
+  scroll-behavior: smooth;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #00bfff;
+  color: white;
+  padding: 15px 40px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: bold;
+  transition: transform 0.3s;
+}
+.logo:hover {
+  transform: scale(1.1);
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links li a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  position: relative;
+}
+
+.nav-links li a::after {
+  content: "";
+  width: 0;
+  height: 2px;
+  background: white;
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  transition: width 0.3s;
+}
+.nav-links li a:hover::after {
+  width: 100%;
+}
+
+/* Hero Section */
+.hero {
+  background: url('https://i.imgur.com/H7pWJwK.jpg') center/cover no-repeat;
+  height: 90vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  animation: bgMove 15s infinite alternate;
+}
+
+@keyframes bgMove {
+  from { background-position: center top; }
+  to { background-position: center bottom; }
+}
+
+.hero-content {
+  background: rgba(0, 0, 0, 0.5);
+  padding: 40px;
+  border-radius: 12px;
+  animation: fadeIn 2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.btn {
+  background-color: #00bfff;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  text-decoration: none;
+  margin-top: 10px;
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+.btn:hover {
+  background-color: #0099cc;
+  transform: scale(1.1);
+}
+
+.btn.small {
+  padding: 8px 16px;
+  font-size: 14px;
+}
+
+/* Section Titles */
+.section-title {
+  text-align: center;
+  font-size: 2em;
+  margin: 50px 0 20px;
+  color: #00bfff;
+}
+
+/* Destinations */
+.destinations {
+  padding: 20px;
+}
+.dest-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+.card {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  width: 280px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.4s, box-shadow 0.4s;
+}
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+.card:hover img {
+  transform: scale(1.1);
+}
+.card h3 {
+  color: #00bfff;
+  margin: 15px 0 5px;
+  text-align: center;
+}
+.card p {
+  text-align: center;
+  padding: 0 10px 15px;
+}
+
+/* Packages */
+.packages {
+  background-color: #eaf8ff;
+  padding: 50px 20px;
+}
+.package-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+.package-card {
+  background: white;
+  border-radius: 10px;
+  padding: 25px;
+  width: 260px;
+  text-align: center;
+  transition: all 0.4s;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.package-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+.highlight {
+  background-color: #00bfff;
+  color: white;
+}
+.highlight h4 {
+  color: yellow;
+}
+.package-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 15px 0;
+}
+
+/* Contact */
+.contact {
+  padding: 50px 20px;
+  text-align: center;
+}
+.contact form {
+  display: flex;
+  flex-direction: column;
+  max-width: 400px;
+  margin: 0 auto;
+}
+.contact input, .contact textarea {
+  padding: 10px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+.contact input:focus, .contact textarea:focus {
+  border-color: #00bfff;
+  box-shadow: 0 0 8px #a0e0ff;
+}
+
+/* Footer */
+footer {
+  background-color: #00bfff;
+  color: white;
+  text-align: center;
+  padding: 15px 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .nav-links {
+    flex-direction: column;
+    text-align: center;
+  }
+  .dest-grid, .package-container {
+    flex-direction: column;
+    align-items: center;
+  }
+}
